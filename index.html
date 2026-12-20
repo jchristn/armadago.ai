@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Armada - Multi-Agent AI Orchestration for Developers</title>
-  <meta name="description" content="Armada is a self-hosted coordinator for AI coding agents and API models. Run independent tasks across repositories in isolated worktrees, choose persona-based routing and review gates, and track logs, diffs, tokens, and outcomes from the web, terminal, or mobile app.">
-  <meta name="keywords" content="AI orchestration, multi-agent, coding agents, Claude Code, Codex, developer tools, CLI, MCP, parallel development, git worktrees, merge queue, agent memory, harbors, terminal UI, TUI, self-hosted">
+  <title>Armada - Run an Organization of AI Agents</title>
+  <meta name="description" content="Armada 2.0 is a self-hosted platform for running an organization of AI coding agents. Talk to executives in conversations; they hand work to employees with duties and the authority you grant, and anything beyond that waits for you in Needs You. Every mission still gets its own worktree, branch, review and record.">
+  <meta name="keywords" content="AI orchestration, multi-agent, AI employees, AI executives, agent authority, coding agents, Claude Code, Codex, Slack, Microsoft Teams, standing orders, developer tools, CLI, MCP, A2A, git worktrees, merge queue, agent memory, harbors, terminal UI, TUI, self-hosted">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -134,7 +134,9 @@
     .nav-github:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
     .nav-github svg { width: 17px; height: 17px; fill: currentColor; }
     .nav-toggle { display: none; background: none; border: none; color: var(--text-primary); cursor: pointer; font-size: 1.5rem; padding: 4px; }
-    @media (max-width: 900px) {
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1240px) { .nav-links { gap: 22px; } }
+    @media (max-width: 1080px) {
       .nav-links { display: none; }
       .nav-toggle { display: block; }
       .nav-links.open { display: flex; flex-direction: column; align-items: flex-start; position: absolute; top: var(--nav-height); left: 0; right: 0; background: var(--bg-nav); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border-bottom: 1px solid var(--border); padding: 20px 24px; gap: 18px; }
@@ -263,7 +265,12 @@
     .tile.feature .ti { width: 56px; height: 56px; font-size: 1.6rem; }
     .tile.feature h3 { font-size: 1.5rem; }
     .tile.feature p { font-size: 0.98rem; max-width: 90%; }
-    @media (max-width: 980px) { .bento { grid-template-columns: repeat(4, 1fr); } .tile.s2, .tile.s3 { grid-column: span 2; } .tile.feature { grid-column: span 4; grid-row: auto; } }
+    .tile p.was { margin-top: auto; padding-top: 14px; font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.5; color: var(--text-tertiary); max-width: none; }
+    .upgrade-note { margin-top: 26px; padding: 20px 24px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-elev); font-size: 0.92rem; color: var(--text-secondary); line-height: 1.65; }
+    .upgrade-note strong { color: var(--text-primary); font-weight: 600; }
+    .upgrade-note code { font-size: 0.85em; color: var(--text-primary); white-space: nowrap; }
+    .tile.feature p.was { margin-top: 0; }
+    @media (max-width: 980px) { .bento { grid-template-columns: repeat(4, 1fr); grid-auto-rows: auto; } .tile.s2, .tile.s3 { grid-column: span 2; } .tile.feature { grid-column: span 4; grid-row: auto; } }
     @media (max-width: 620px) { .bento { grid-template-columns: 1fr; } .tile, .tile.s2, .tile.s3, .tile.feature { grid-column: span 1; grid-row: auto; min-height: 0; } }
 
     /* ========== Stat band (full-bleed) ========== */
@@ -389,6 +396,7 @@
     </a>
     <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">&#9776;</button>
     <ul class="nav-links">
+      <li><a href="#new">New in 2.0</a></li>
       <li><a href="#orchestrate">Orchestrate</a></li>
       <li><a href="#pipeline">Pipeline</a></li>
       <li><a href="#capabilities">Capabilities</a></li>
@@ -416,12 +424,13 @@
         <img src="assets/logo.png" alt="Armada logo">
         <span class="wordmark">Armada</span>
       </div>
-      <span class="eyebrow">Multi-agent AI orchestration</span>
-      <h1>One developer.<br><span class="gradient">An entire fleet.</span></h1>
+      <span class="eyebrow">Armada 2.0 &middot; An organization of agents</span>
+      <h1>One developer.<br><span class="gradient">An entire organization.</span></h1>
       <p class="hero-sub">
-        Put independent tasks in flight across your repositories with the agents and models you already use.
-        Armada gives each mission its own branch and worktree, routes roles to your preferred captains, and tracks
-        logs, diffs, approvals, and outcomes. Come back to a clear record of what landed and what still needs you.
+        Stop handing out tasks one at a time. In Armada 2.0 you <em>talk to an executive</em>; it plans, hands work
+        to the managers and employees below it, and acts only within the authority you grant. Anything beyond that
+        waits for you in Needs You. Underneath, every mission still gets its own branch and worktree, runs on the
+        agents and models you already use, and leaves a record of what landed and what still needs you.
       </p>
       <div class="hero-ctas">
         <a href="#start" class="btn btn-primary">Get Started</a>
@@ -431,7 +440,8 @@
         </a>
       </div>
       <div class="hero-meta">
-        <span><span class="dot"></span> v1.1.0 &middot; Open Source &middot; MIT</span>
+        <span><span class="dot"></span> v2.0.0 &middot; Open Source &middot; MIT</span>
+        <span>Self-Hosted</span>
         <span>CLI + API Captains</span>
         <span>Cross-Platform</span>
         <span>Built on .NET</span>
@@ -439,25 +449,26 @@
     </div>
     <div class="hero-right">
       <div class="hero-terminal panel" style="position:relative">
-        <div class="panel-head"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>&nbsp; Armada CLI example</div>
+        <div class="panel-head"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>&nbsp; Armada CLI example (illustrative output)</div>
         <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy to clipboard" style="top:46px">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         </button>
-        <div class="terminal-body" data-copy='armada go "Harden the API" --task "Add rate limiting" --task "Add input validation" --task "Add request logging"'>
-          <span class="comment"># Explicit tasks become separate missions</span><br>
-          <span class="prompt">$</span> <span class="cmd">armada go</span> <span class="string">"Harden the API"</span> \<br>
-          &nbsp;&nbsp;<span class="cmd">--task</span> <span class="string">"Add rate limiting"</span> \<br>
-          &nbsp;&nbsp;<span class="cmd">--task</span> <span class="string">"Add input validation"</span> \<br>
-          &nbsp;&nbsp;<span class="cmd">--task</span> <span class="string">"Add request logging"</span><br>
+        <div class="terminal-body" data-copy='armada executive create "Product" --template VpOfProduct&#10;armada executive say "Product" "What should we work on next in my-app?" --follow'>
+          <span class="comment"># Hire an executive, then talk to it</span><br>
+          <span class="prompt">$</span> <span class="cmd">armada executive create</span> <span class="string">"Product"</span> \<br>
+          &nbsp;&nbsp;<span class="cmd">--template</span> <span class="string">VpOfProduct</span><br>
+          <span class="prompt">$</span> <span class="cmd">armada executive say</span> <span class="string">"Product"</span> \<br>
+          &nbsp;&nbsp;<span class="string">"What should we work on next in my-app?"</span> <span class="cmd">--follow</span><br>
           <br>
-          <span class="output">Admiral  </span> <span class="info">Initializing fleet...</span><br>
-          <span class="output">Admiral  </span> <span class="success">&#10003;</span> <span class="output">Vessel detected: task-api</span><br>
-          <span class="output">Admiral  </span> <span class="success">&#10003;</span> <span class="output">3 missions created, dispatching captains</span><br>
-          <span class="output">Captain-1</span> <span class="info">[msn_1]</span> <span class="output">Add rate-limiting middleware</span><br>
-          <span class="output">Captain-2</span> <span class="info">[msn_2]</span> <span class="output">Add input validation to POST /tasks</span><br>
-          <span class="output">Captain-3</span> <span class="info">[msn_3]</span> <span class="output">Add request logging + correlation IDs</span><br>
+          <span class="output">Product  </span> <span class="info">Read the backlog, failed checks and open work</span><br>
+          <span class="output">Product  </span> <span class="output">Plan: "Harden the API", 3 missions</span><br>
+          <span class="output">Product  </span> <span class="output">No authority to dispatch on my-app yet</span><br>
+          <span class="output">Needs You</span> <span class="info">Proposal: dispatch "Harden the API"</span><br>
+          <span class="output">         </span> <span class="output">approve | deny | approve and allow from now on</span><br>
           <br>
-          <span class="output">Admiral  </span> <span class="success">&#10003; Example outcome: 3/3 missions complete</span><br>
+          <span class="output">You      </span> <span class="success">&#10003; approved</span><br>
+          <span class="output">Worker   </span> <span class="info">[msn_1]</span> <span class="output">Add rate-limiting middleware</span><br>
+          <span class="output">Judge    </span> <span class="info">[msn_1]</span> <span class="success">PASS</span><br>
           <span class="prompt">$</span> <span class="cursor">_</span>
         </div>
       </div>
@@ -476,7 +487,71 @@
       <span class="strip-agent"><span class="d" style="color:var(--purple);background:var(--purple)"></span> Cursor <span class="cli">cursor</span></span>
       <span class="strip-agent"><span class="d" style="color:var(--red);background:var(--red)"></span> Mux <span class="cli">mux</span></span>
       <span class="strip-agent"><span class="d" style="color:var(--green);background:var(--green)"></span> OpenCode <span class="cli">opencode</span></span>
+      <span class="strip-agent"><span class="d" style="color:var(--orange);background:var(--orange)"></span> Antigravity</span>
+      <span class="strip-agent"><span class="d" style="color:var(--accent);background:var(--accent)"></span> pi <span class="cli">pi</span></span>
     </div>
+  </div>
+</section>
+
+<!-- ==================== NEW IN 2.0 ==================== -->
+<section class="section" id="new">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="eyebrow">New in 2.0</span>
+      <h2>From a tool you hand tasks to, to <span class="gradient">an organization you run.</span></h2>
+      <p>In 1.x you dispatched each piece of work yourself, or asked Ask Armada for it in a conversation. In 2.0 your agents are employees: each has a role, duties such as Plan, Build and Judge, a manager, and authority, which is what it may do without asking. You talk to executives; they hand work down; you decide only what is beyond the authority you gave.</p>
+    </div>
+    <div class="bento fade-in">
+      <div class="tile feature">
+        <div class="ti">&#127970;</div>
+        <h3>Talk to an executive, not to every agent</h3>
+        <p>Every tenant starts with the executive <strong>Ask Armada</strong> and built-in staff (Architect, Worker, Test Engineer, Judge and others). Create more executives from a template, such as a VP of Product, or hire from a library of job descriptions. An executive plans, gives a manager or an employee a question, an objective, a mission or a voyage, and follows it to the end. Managers can hire and retune below themselves, within their authority. Every change to an employee is a numbered revision you can roll back.</p>
+        <p class="was">Before 2.0: you dispatched each task, or asked Ask Armada one conversation at a time.</p>
+      </div>
+      <div class="tile s3">
+        <div class="ti">&#9989;</div>
+        <h3>Decide how much it may do alone</h3>
+        <p>Grant authority narrowed to fleets, vessels or pipelines, with an expiry. Anything else becomes a proposal in <strong>Needs You</strong>: approve, deny, approve and allow from now on, or snooze, from the dashboard, phone, terminal UI, CLI or VS Code.</p>
+        <p class="was">Before 2.0: every proposed action waited for you, or an auto-approve switch let it through.</p>
+      </div>
+      <div class="tile s3">
+        <div class="ti">&#9200;</div>
+        <h3>Employees that wake up on their own</h3>
+        <p><strong>Standing orders</strong> wake an employee on a schedule, a webhook, an Armada event or GitHub, to check and act. It keeps notes, files reports and briefs, and can set itself a one-time wake to look again later.</p>
+        <p class="was">Before 2.0: agents worked only when you dispatched or asked.</p>
+      </div>
+      <div class="tile s2">
+        <div class="ti">&#129309;</div>
+        <h3>A team that works together</h3>
+        <p>Employees <strong>escalate</strong> to their manager or a person, <strong>consult</strong> peers, and <strong>review</strong> each other: a reviewer's finding is a record the author fixes, rejects with a reason, or defers.</p>
+        <p class="was">Before 2.0: a stage passed, failed or went back for rework, with nobody to ask.</p>
+      </div>
+      <div class="tile s2">
+        <div class="ti">&#128172;</div>
+        <h3>Slack and Microsoft Teams</h3>
+        <p>Talk to an executive in a thread or a direct message. Employees post in linked channels under their own names, marked as agents, and you can follow their exchanges. What waits for you arrives as a card. You set up your own Slack or Teams app; approvals stay with a signed-in person.</p>
+        <p class="was">Before 2.0: Armada lived only in its own clients.</p>
+      </div>
+      <div class="tile s2">
+        <div class="ti">&#128737;</div>
+        <h3>Guard rails on by default</h3>
+        <p><strong>Loop guards</strong> stop work that runs away. <strong>Freezes</strong> hold an employee, a team, a lineage, the tenant or the server. Each run has its own token and acts as its employee, never as you, and secrets from the vault reach only the processes granted them.</p>
+        <p class="was">Before 2.0: a mission could do anything its owner could.</p>
+      </div>
+      <div class="tile s3">
+        <div class="ti">&#128272;</div>
+        <h3>Some acts always stay with you</h3>
+        <p>Approving, granting authority, revealing a token, connecting a chat service and running a command you choose on a host need a <strong>signed-in person</strong>. No token, script or agent can do them, and the most sensitive ask for your password again.</p>
+        <p class="was">Before 2.0: an API key or token could do whatever its role allowed.</p>
+      </div>
+      <div class="tile s3">
+        <div class="ti">&#128640;</div>
+        <h3>An easier start</h3>
+        <p>The setup wizard can finish without a repository: ask your executive a first question and add a repository later. Work that needs no repository runs in a scratch workspace. The apps speak English, Spanish, Chinese (Simplified, Traditional and Cantonese), Japanese, German, French and Italian; the eight non-English languages are labeled beta.</p>
+        <p class="was">Before 2.0: setup needed a repository.</p>
+      </div>
+    </div>
+    <p class="upgrade-note fade-in"><strong>Upgrading from 1.7?</strong> Personas become employees and Ask threads become conversations, and everyone signs in again. Run <code>armada doctor --upgrade-check</code> with the 2.0 CLI first: it changes nothing and lists what moves. See the <a href="https://github.com/jchristn/Armada/blob/main/docs/UPGRADING.md" target="_blank" rel="noopener noreferrer">upgrade guide</a>.</p>
   </div>
 </section>
 
@@ -496,8 +571,8 @@
         </p>
         <ul class="ticks">
           <li><span class="ck">&#10003;</span><span>Describe work in natural language; your AI plans and executes it through Armada.</span></li>
-          <li><span class="ck">&#10003;</span><span><b>Ask Armada</b> keeps private conversations on the web, terminal, or mobile app. It reads live fleet state and presents supported operational actions as <b>proposals you approve</b>, with work cards tracking the result.</span></li>
-          <li><span class="ck">&#10003;</span><span><code>armada mcp install</code> configures supported clients including Claude Code, Codex, Gemini, and Cursor, plus Mux and OpenCode when installed.</span></li>
+          <li><span class="ck">&#10003;</span><span>Or talk to an <b>executive</b>: Ask Armada or one you create. The same conversation is open on the web, in the terminal, on your phone, in VS Code, and in Slack or Teams. What it holds no authority for comes to you as a <b>proposal</b>, with work cards tracking the result.</span></li>
+          <li><span class="ck">&#10003;</span><span><code>armada login</code> then <code>armada mcp install</code> connects supported clients including Claude Code, Codex, Gemini, and Cursor, plus Mux, OpenCode, pi, and Antigravity when installed. Each gets a harness token of its own, which approves nothing unless you lend it that.</span></li>
         </ul>
         <a href="#start" class="link-arrow">Set up AI orchestration <span class="ar">&rarr;</span></a>
       </div>
@@ -526,14 +601,15 @@
     <div class="showcase-row reverse">
       <div class="sc-text fade-in">
         <span class="eyebrow">Single Pane of Glass</span>
-        <h2>Every agent, every repo &mdash; one live view</h2>
+        <h2>Every agent, every repo, one live view</h2>
         <p>
-          The embedded dashboard brings captains, missions, voyages, and the merge queue into one view, with
-          live WebSocket updates. English and eight beta locales are available across the dashboard, TUI, and mobile app.
+          The embedded dashboard brings executives, employees, captains, missions, voyages, and the merge queue into
+          one view, with live WebSocket updates. The dashboard, TUI, mobile app, and Harbor app are available in English
+          and eight beta languages.
         </p>
         <ul class="ticks">
-          <li><span class="ck">&#10003;</span><span>Mission history, logs, diffs, and signals form a <b>queryable record</b>, subject to your retention settings. Find the evidence before deciding what to do next.</span></li>
-          <li><span class="ck">&#10003;</span><span>A <b>Needs-You inbox</b> surfaces everything awaiting a human decision, most-urgent first.</span></li>
+          <li><span class="ck">&#10003;</span><span>Mission history, logs, diffs, and events form a <b>queryable record</b>, subject to your retention settings. Find the evidence before deciding what to do next.</span></li>
+          <li><span class="ck">&#10003;</span><span><b>Needs You</b> is one list of everything that waits for a person: what blocks work first, then what has waited longest. Answer it in any client.</span></li>
           <li><span class="ck">&#10003;</span><span>The keyboard-first <b>terminal UI</b> (<code>armada tui</code>) covers dashboard screens and adds an Approvals center. Visible focus and contextual key hints help you review work over SSH or without a browser.</span></li>
         </ul>
         <a href="#capabilities" class="link-arrow">Explore capabilities <span class="ar">&rarr;</span></a>
@@ -541,31 +617,31 @@
       <div class="sc-visual fade-in">
         <div class="frame glow-top">
           <img src="assets/screenshot-dashboard-1.png" alt="Armada web dashboard - system status" loading="lazy">
-          <div class="cap">Dashboard &mdash; captains, missions, voyages, and real-time signals in one place</div>
+          <div class="cap">Dashboard: captains, missions, voyages, and live status in one place (shown in 1.1)</div>
         </div>
       </div>
     </div>
 
-    <!-- Row 3: Persona instructions and delivery controls -->
+    <!-- Row 3: Employee instructions and delivery controls -->
     <div class="showcase-row">
       <div class="sc-text fade-in">
         <span class="eyebrow">Define the Roles</span>
-        <h2>Make your workflow explicit.</h2>
+        <h2>Make your organization explicit.</h2>
         <p>
-          Give each persona an editable prompt, choose its preferred captain classes, and set the review gates
+          Give each employee an editable prompt, duties, a manager, and captain priorities, and set the review gates
           between stages. Review diffs in the workspace and use configured delivery workflows when it is time to deploy.
         </p>
         <ul class="ticks">
-          <li><span class="ck">&#10003;</span><span><b>Editable persona templates</b> carry requirements, evidence, tool limits, and handoff instructions into each stage.</span></li>
+          <li><span class="ck">&#10003;</span><span><b>Editable employee templates</b> carry requirements, evidence, tool limits, and handoff instructions into each stage. Start from 31 job descriptions in the library, or write your own.</span></li>
           <li><span class="ck">&#10003;</span><span>The in-browser workspace provides file access, a terminal, and <b>diff review</b>; delivery workflows add approvals, verification, and rollback commands.</span></li>
-          <li><span class="ck">&#10003;</span><span>A ranked <b>backlog</b>: refine an objective with a captain into acceptance criteria, then dispatch it.</span></li>
+          <li><span class="ck">&#10003;</span><span>A ranked <b>backlog</b>: plan an item in a conversation, agree on acceptance criteria, then dispatch from it.</span></li>
         </ul>
         <a href="#pipeline" class="link-arrow">See the pipeline <span class="ar">&rarr;</span></a>
       </div>
       <div class="sc-visual fade-in">
         <div class="frame glow-top">
-          <img src="assets/screenshot-dashboard-4.png" alt="Armada architect persona prompt template" loading="lazy">
-          <div class="cap">Persona Templates: editable stage instructions and handoff requirements</div>
+          <img src="assets/screenshot-dashboard-4.png" alt="Armada Architect prompt template" loading="lazy">
+          <div class="cap">Prompt templates: editable stage instructions and handoff requirements (shown in 1.1, where they were named persona.*)</div>
         </div>
       </div>
     </div>
@@ -579,7 +655,7 @@
     <div class="section-head fade-in">
       <span class="eyebrow">Product Tour</span>
       <h2 id="screenshots-title">See Armada in action</h2>
-      <p>Explore the dashboard, Harbor desktop app, and terminal UI. Expand a surface and select a screenshot to view it at full size. Activity charts include synthetic demonstration data.</p>
+      <p>Explore the dashboard, Harbor desktop app, and terminal UI. Expand a surface and select a screenshot to view it at full size. Activity charts include synthetic demonstration data. These screenshots were taken on Armada 1.1: in 2.0 the same screens use the new names (Executives in place of Ask Armada, employees in place of personas), and the new organization pages are not pictured.</p>
     </div>
     <div class="screenshot-galleries">
       <details class="screenshot-gallery">
@@ -592,10 +668,10 @@
             <figcaption>System status and mission history</figcaption>
           </figure>
           <figure>
-            <a href="assets/screenshot-dashboard-2.png" target="_blank" rel="noopener noreferrer" aria-label="Open Ask Armada conversation and status report at full size">
-              <img src="assets/screenshot-dashboard-2.png" alt="Ask Armada conversation and status report" width="2832" height="1512" loading="lazy" decoding="async">
+            <a href="assets/screenshot-dashboard-2.png" target="_blank" rel="noopener noreferrer" aria-label="Open Ask Armada conversation and status report (1.1) at full size">
+              <img src="assets/screenshot-dashboard-2.png" alt="Ask Armada conversation and status report, Armada 1.1" width="2832" height="1512" loading="lazy" decoding="async">
             </a>
-            <figcaption>Ask Armada conversation and status report</figcaption>
+            <figcaption>Ask Armada conversation and status report (1.1; in 2.0 it is under Executives)</figcaption>
           </figure>
           <figure>
             <a href="assets/screenshot-dashboard-3.png" target="_blank" rel="noopener noreferrer" aria-label="Open Fleet action configuration at full size">
@@ -604,10 +680,10 @@
             <figcaption>Fleet action configuration</figcaption>
           </figure>
           <figure>
-            <a href="assets/screenshot-dashboard-4.png" target="_blank" rel="noopener noreferrer" aria-label="Open Architect persona prompt template at full size">
-              <img src="assets/screenshot-dashboard-4.png" alt="Architect persona prompt template" width="2808" height="1530" loading="lazy" decoding="async">
+            <a href="assets/screenshot-dashboard-4.png" target="_blank" rel="noopener noreferrer" aria-label="Open Architect prompt template (1.1) at full size">
+              <img src="assets/screenshot-dashboard-4.png" alt="Architect prompt template, Armada 1.1" width="2808" height="1530" loading="lazy" decoding="async">
             </a>
-            <figcaption>Architect persona prompt template</figcaption>
+            <figcaption>Architect prompt template (1.1; in 2.0 it is employee.architect)</figcaption>
           </figure>
           <figure>
             <a href="assets/screenshot-dashboard-5.png" target="_blank" rel="noopener noreferrer" aria-label="Open API request detail and redacted headers at full size">
@@ -686,10 +762,10 @@
             <figcaption>TUI token activity heatmap and charts</figcaption>
           </figure>
           <figure>
-            <a href="assets/screenshot-tui-4.png" target="_blank" rel="noopener noreferrer" aria-label="Open TUI usability engineer persona at full size">
-              <img src="assets/screenshot-tui-4.png" alt="TUI usability engineer persona" width="2882" height="1578" loading="lazy" decoding="async">
+            <a href="assets/screenshot-tui-4.png" target="_blank" rel="noopener noreferrer" aria-label="Open TUI Usability Engineer prompt template (1.1) at full size">
+              <img src="assets/screenshot-tui-4.png" alt="TUI Usability Engineer prompt template, Armada 1.1" width="2882" height="1578" loading="lazy" decoding="async">
             </a>
-            <figcaption>TUI usability engineer persona</figcaption>
+            <figcaption>TUI Usability Engineer prompt template (1.1; in 2.0 it is employee.usability_engineer)</figcaption>
           </figure>
         </div>
       </details>
@@ -703,47 +779,47 @@
     <div class="section-head fade-in">
       <span class="eyebrow">Quality Gates</span>
       <h2>Choose who plans, builds, tests, and reviews.</h2>
-      <p>Personas define the roles; pipelines define their order. Use <code>WorkerOnly</code> for a single implementation stage, <code>Reviewed</code> or <code>Tested</code> for additional checks, or <code>Recorded</code> to capture lessons. The sequence below shows the eight persona stages in <code>FullPipeline</code>.</p>
-      <p>Built-in multi-stage pipelines include human review gates. Approve the work, request changes, or edit the gates for unattended runs. Landing and deployment are separate choices, configured through landing modes and delivery workflow profiles.</p>
+      <p>Each stage names a duty; Armada picks the employee who does it, and you can preview who that will be before you dispatch. Use <code>WorkerOnly</code> for a single implementation stage, <code>Reviewed</code> or <code>Tested</code> for additional checks, or <code>Recorded</code> to capture lessons. The sequence below shows the eight stages of <code>FullPipeline</code>, each with its built-in employee and duty.</p>
+      <p>Built-in pipelines run unattended, with the Judge as the automatic quality gate: a Judge that does not pass sends the work back or stops it, and nothing lands. Turn on a human review gate on any stage to approve the work or request changes yourself. Landing and deployment are separate choices, configured through landing modes and delivery workflow profiles.</p>
     </div>
     <div class="flow fade-in">
       <div class="flow-step">
-        <div class="fs-idx">01</div><div class="fs-persona">ProductManager</div><div class="fs-name">Shape</div>
+        <div class="fs-idx">01</div><div class="fs-persona">Product Manager &middot; Specify</div><div class="fs-name">Shape</div>
         <div class="fs-desc">Define the user outcome, requirements, and acceptance criteria.</div>
       </div>
       <div class="flow-connector">&rarr;</div>
       <div class="flow-step">
-        <div class="fs-idx">02</div><div class="fs-persona">Architect</div><div class="fs-name">Plan</div>
+        <div class="fs-idx">02</div><div class="fs-persona">Architect &middot; Plan</div><div class="fs-name">Plan</div>
         <div class="fs-desc">Scope missions with file lists, dependencies, and self-contained handoffs.</div>
       </div>
       <div class="flow-connector">&rarr;</div>
       <div class="flow-step">
-        <div class="fs-idx">03</div><div class="fs-persona">Worker</div><div class="fs-name">Implement</div>
+        <div class="fs-idx">03</div><div class="fs-persona">Worker &middot; Build</div><div class="fs-name">Implement</div>
         <div class="fs-desc">Modify files in an isolated mission worktree.</div>
       </div>
       <div class="flow-connector">&rarr;</div>
       <div class="flow-step">
-        <div class="fs-idx">04</div><div class="fs-persona">UsabilityEngineer</div><div class="fs-name">Usability</div>
+        <div class="fs-idx">04</div><div class="fs-persona">Usability Engineer &middot; ReviewUsability</div><div class="fs-name">Usability</div>
         <div class="fs-desc">Review the experience, edge cases, and product consistency.</div>
       </div>
       <div class="flow-connector">&rarr;</div>
       <div class="flow-step">
-        <div class="fs-idx">05</div><div class="fs-persona">TestEngineer</div><div class="fs-name">Test</div>
+        <div class="fs-idx">05</div><div class="fs-persona">Test Engineer &middot; Test</div><div class="fs-name">Test</div>
         <div class="fs-desc">Add relevant coverage and report executable checks and results.</div>
       </div>
       <div class="flow-connector">&rarr;</div>
       <div class="flow-step">
-        <div class="fs-idx">06</div><div class="fs-persona">Linter</div><div class="fs-name">Lint</div>
+        <div class="fs-idx">06</div><div class="fs-persona">Linter &middot; Lint</div><div class="fs-name">Lint</div>
         <div class="fs-desc">Inspect changed code and docs; fix clear in-scope issues.</div>
       </div>
       <div class="flow-connector">&rarr;</div>
       <div class="flow-step">
-        <div class="fs-idx">07</div><div class="fs-persona">Judge</div><div class="fs-name">Review</div>
+        <div class="fs-idx">07</div><div class="fs-persona">Judge &middot; Judge</div><div class="fs-name">Review</div>
         <div class="fs-desc">Compare the result with the mission and return a structured verdict.</div>
       </div>
       <div class="flow-connector">&rarr;</div>
       <div class="flow-step">
-        <div class="fs-idx">08</div><div class="fs-persona">Recorder</div><div class="fs-name">Remember</div>
+        <div class="fs-idx">08</div><div class="fs-persona">Recorder &middot; Record</div><div class="fs-name">Remember</div>
         <div class="fs-desc">Capture useful lessons as durable memory when this stage is enabled.</div>
       </div>
     </div>
@@ -762,7 +838,7 @@
       <div class="tile feature">
         <div class="ti">&#129504;</div>
         <h3>Durable agent memory</h3>
-        <p>Add the <strong>Recorder</strong> stage to store useful lessons as episodic, semantic, or procedural memory. Search the native memory store through REST or MCP and carry repository context into later missions. Keep decisions, evidence, and follow-up steps with provenance so later agents can search what was learned.</p>
+        <p>Add the <strong>Recorder</strong> employee's stage to store useful lessons as episodic, semantic, or procedural memory. Search the native memory store through REST or MCP and carry repository context into later missions. Keep decisions, evidence, and follow-up steps with provenance so later agents can search what was learned.</p>
       </div>
       <div class="tile s3">
         <div class="ti">&#9878;</div>
@@ -777,12 +853,12 @@
       <div class="tile s2">
         <div class="ti">&#9741;</div>
         <h3>MCP + REST + WebSocket</h3>
-        <p>An MCP server, REST API with OpenAPI on port 7890, and WebSocket events at <code>/ws</code> let scripts and agents work from the same durable state. The 1.x compatibility policy documents its stable surface and experimental exclusions.</p>
+        <p>An MCP server, a REST API with OpenAPI 3.1 on port 7890, and WebSocket events at <code>/ws</code> let scripts and agents work from the same durable state, and employees speak A2A with agents elsewhere. Within 2.x the surface only grows.</p>
       </div>
       <div class="tile s2">
         <div class="ti">&#128451;</div>
         <h3>Your database, your choice</h3>
-        <p>Zero-install embedded SQLite by default, scaling to <strong>PostgreSQL, MySQL, and SQL Server</strong> &mdash; the same schema, migrated across all four.</p>
+        <p>Zero-install embedded SQLite by default, or <strong>PostgreSQL</strong>, with the same schema, automatic migrations, and a backup before each upgrade.</p>
       </div>
       <div class="tile s2">
         <div class="ti">&#128202;</div>
@@ -797,7 +873,7 @@
       <div class="tile s3">
         <div class="ti">&#9781;</div>
         <h3>Backlog, objectives &amp; planning</h3>
-        <p>First-class objectives and a ranked backlog with acceptance criteria and linked evidence. Refine an objective with a captain, plan interactively against the repo, then turn a reply into a dispatch with one click.</p>
+        <p>First-class objectives and a ranked backlog with acceptance criteria and linked evidence. Plan an item in a conversation that reads the repository, then dispatch from that conversation.</p>
       </div>
       <div class="tile s3">
         <div class="ti">&#128203;</div>
@@ -807,7 +883,7 @@
       <div class="tile s3">
         <div class="ti">&#128274;</div>
         <h3>Permissions and tenant boundaries</h3>
-        <p>Tenant-scoped access, secret redaction, and CLI permission policies give you control over who can act and how tools are approved. Operator commands have audit records. Mission tools may bypass approval by default; choose policies appropriate to your environment.</p>
+        <p>Every caller needs a credential, and each run acts as its employee. Command policies for each employee, captain, and server decide which shell commands run without asking; an unanswered prompt pauses the run until someone answers. Every act of an employee is audited, and Armada will not push a commit that holds a secret the work was given.</p>
       </div>
       <div class="tile s3">
         <div class="ti">&#9875;</div>
@@ -826,13 +902,13 @@
       </div>
       <div class="tile s3">
         <div class="ti">&#129517;</div>
-        <h3>Persona-based captain routing</h3>
-        <p>Rank preferred runtime, model, Mux endpoint, or capability-tier classes on each persona. Decide whether a busy first choice waits or falls through. Any role can prefer a local or hosted model; the pipeline stays independent of that choice.</p>
+        <h3>Captain routing per employee</h3>
+        <p>Rank preferred runtime, model, login, Mux endpoint, or capability-tier classes on each employee. Decide whether a busy first choice waits or falls through. Any role can prefer a local or hosted model; the pipeline stays independent of that choice.</p>
       </div>
       <div class="tile s3">
         <div class="ti">&#128241;</div>
         <h3>Review from your phone</h3>
-        <p>The iOS/Android client provides saved connection profiles, biometric unlock, activity views, and push approval flows. Deny supported requests from a notification; approving opens the full request. Available as builds, with app-store distribution pending.</p>
+        <p>The iOS/Android client provides executives, Needs You, saved connection profiles, biometric unlock, activity views, and push approval flows. Deny supported requests from a notification; approving opens the full request. The app is not in the App Store or Google Play; install a build or build it yourself.</p>
       </div>
       <div class="tile s3">
         <div class="ti">&#9992;</div>
@@ -853,15 +929,15 @@
     </div>
     <div class="why-grid fade-in">
       <div class="why-item"><div class="why-num">01</div><div><h3>Single pane of glass</h3><p>Monitor and manage all AI agent work across every project from one dashboard, in the browser or the terminal.</p></div></div>
-      <div class="why-item"><div class="why-num">02</div><div><h3>Reduced context-switching</h3><p>History, logs, diffs, and signals are preserved, so you pick up exactly where you left off.</p></div></div>
+      <div class="why-item"><div class="why-num">02</div><div><h3>Reduced context-switching</h3><p>History, logs, diffs, and events are preserved, so you pick up exactly where you left off.</p></div></div>
       <div class="why-item"><div class="why-num">03</div><div><h3>Scale across more projects</h3><p>Keep independent work moving across repositories at once, with each result tracked back to its task and project.</p></div></div>
       <div class="why-item"><div class="why-num">04</div><div><h3>Planning meets conversational AI</h3><p>Task tracking and orchestration sit directly inside agents like Claude Code, bridging planning and execution.</p></div></div>
       <div class="why-item"><div class="why-num">05</div><div><h3>Isolated mission worktrees</h3><p>Separate mission worktrees keep concurrent edits apart; landing checks and review address integration conflicts.</p></div></div>
       <div class="why-item"><div class="why-num">06</div><div><h3>Automated merge queues</h3><p>Choose queue-based landing to integrate branches one at a time with configured checks and recorded outcomes.</p></div></div>
       <div class="why-item"><div class="why-num">07</div><div><h3>Auditable event trails</h3><p>Every dispatch, transition, completion, and failure is recorded in a structured, queryable log.</p></div></div>
       <div class="why-item"><div class="why-num">08</div><div><h3>Reproducible workflows</h3><p>Define repeatable stages with pipelines and reusable guidance with playbooks. Voyages keep related missions together with dependencies and outcomes.</p></div></div>
-      <div class="why-item"><div class="why-num">09</div><div><h3>Team visibility</h3><p>Shared status, WebSocket updates, and supported notification flows help teammates see progress and decisions from the same record.</p></div></div>
-      <div class="why-item"><div class="why-num">10</div><div><h3>Productivity anywhere</h3><p>Dispatch and inspect work from a browser, terminal, or mobile app. Approval flows bring pending decisions back to you.</p></div></div>
+      <div class="why-item"><div class="why-num">09</div><div><h3>Team visibility</h3><p>Shared status, shared executive conversations, Slack and Teams channels, and notifications help teammates see progress and decisions from the same record.</p></div></div>
+      <div class="why-item"><div class="why-num">10</div><div><h3>Productivity anywhere</h3><p>Talk to executives and inspect work from a browser, terminal, phone, VS Code, Slack or Teams. Needs You brings pending decisions back to you.</p></div></div>
     </div>
   </div>
 </section>
@@ -874,16 +950,23 @@
         <span class="eyebrow" style="margin-bottom:22px">Architecture</span>
         <h2 style="font-size:clamp(1.8rem,3.8vw,2.7rem);font-weight:800;letter-spacing:-0.03em;line-height:1.08;margin-bottom:20px">Built for reliability, not complexity</h2>
         <p style="color:var(--text-secondary);font-size:1.05rem;line-height:1.75;margin-bottom:24px">
-          A cross-platform .NET Admiral owns the orchestration state, using embedded SQLite by default or
-          PostgreSQL, MySQL, or SQL Server. Implementation missions use isolated worktrees. Run agents on the
-          Admiral host or connect an experimental Harbor runner where your repositories and CLI logins live.
+          A cross-platform .NET Admiral owns the organization and the orchestration state, using embedded SQLite by
+          default or PostgreSQL. Executives hand work down through employees, each run checked against its employee's
+          authority. Implementation missions use isolated worktrees. Run agents on the Admiral host or connect an
+          experimental Harbor runner where your repositories and CLI logins live.
         </p>
         <a href="#start" class="link-arrow">Run it locally <span class="ar">&rarr;</span></a>
       </div>
       <div class="arch-diagram fade-in">
-        <div class="arch-row"><div class="arch-node highlight"><div class="label">You</div><div class="name">CLI / TUI / AI Chat / API</div></div></div>
+        <div class="arch-row"><div class="arch-node highlight"><div class="label">You</div><div class="name">Dashboard / TUI / CLI / Phone / VS Code / Slack / Teams / MCP</div></div></div>
         <div class="arch-arrow">&#8595;</div>
         <div class="arch-row"><div class="arch-node highlight"><div class="label">Coordinator</div><div class="name">Admiral</div></div></div>
+        <div class="arch-arrow">&#8595;</div>
+        <div class="arch-row">
+          <div class="arch-node"><div class="label">Organization</div><div class="name">Executives</div></div>
+          <div class="arch-node"><div class="label">Organization</div><div class="name">Managers</div></div>
+          <div class="arch-node"><div class="label">Organization</div><div class="name">Employees</div></div>
+        </div>
         <div class="arch-arrow">&#8595;&nbsp;&nbsp;&nbsp;&nbsp;&#8595;&nbsp;&nbsp;&nbsp;&nbsp;&#8595;</div>
         <div class="arch-row">
           <div class="arch-node"><div class="label">REST + WebSocket</div><div class="name">Port 7890</div></div>
@@ -913,17 +996,20 @@
     <div class="section-head fade-in">
       <span class="eyebrow">Command Line</span>
       <h2>Powerful CLI, intuitive commands</h2>
-      <p>Everything you need from your terminal &mdash; rich output powered by Spectre.Console, and a full terminal UI when you want more than a command.</p>
+      <p>Everything you need from your terminal: rich output powered by Spectre.Console, and a full terminal UI when you want more than a command.</p>
     </div>
     <div class="cli-grid fade-in">
       <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy='armada go "&lt;prompt&gt;"'>armada go "&lt;prompt&gt;"</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">Auto-init, detect runtime, spawn captain, dispatch task. The one command to rule them all.</div></div>
+      <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy='armada executive say &quot;Ask Armada&quot; &quot;What is running?&quot; --follow'>armada executive say "Ask Armada" "&lt;message&gt;" --follow</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">Talk to an executive from the terminal. The same conversation is open in the dashboard, the TUI, and on your phone.</div></div>
+      <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy='armada lineage show &lt;lineage&gt;'>armada lineage show &lt;lineage&gt;</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">Answers "why did this run": the request that started a piece of work and everything it caused.</div></div>
+      <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy='armada freeze tenant --cancel --reason &quot;...&quot;'>armada freeze tenant --cancel</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">Stop everything at once. Freezes also hold one employee, a team, or a lineage, and last over a restart.</div></div>
       <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy="armada status">armada status</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">Dashboard scoped to current repo. Add <code>--all</code> for a global view across vessels.</div></div>
       <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy="armada watch">armada watch</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">Live auto-refreshing dashboard with desktop notifications on completion or failure.</div></div>
-      <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy="armada tui">armada tui</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">The whole dashboard in your terminal: every screen, Ask Armada, and an Approvals center. Keyboard-first, and it works over SSH.</div></div>
-      <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy="armada inbox --critical">armada inbox --critical</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">Everything that needs a human: reviews, failed landings and merges, pending approvals.</div></div>
+      <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy="armada tui">armada tui</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">The whole dashboard in your terminal: every screen, Executives, and an Approvals center. Keyboard-first, and it works over SSH.</div></div>
+      <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy="armada inbox">armada inbox</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">Needs You in the terminal: proposals, reviews, failed landings, frozen work. Answer with <code>armada inbox answer</code>.</div></div>
       <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy="armada health">armada health</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">Grade every vessel: drift, stale branches, outdated or vulnerable packages, tests, and CI.</div></div>
       <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy="armada log &lt;captain&gt; -f">armada log &lt;captain&gt; -f</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">Tail a specific agent's output in real time. Like <code>tail -f</code> for your AI agents.</div></div>
-      <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy="armada mcp install">armada mcp install</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">Configure Armada MCP entries for supported clients, including Claude Code, Codex, Gemini, Cursor, Mux, and OpenCode.</div></div>
+      <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy="armada mcp install">armada mcp install</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">Configure Armada MCP entries for supported clients, including Claude Code, Codex, Gemini, Cursor, Mux, OpenCode, pi, and Antigravity.</div></div>
       <div class="cli-card"><div class="cli-cmd-row"><div class="cli-cmd" data-copy="armada doctor">armada doctor</div><button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="cli-desc">System health check. Validates runtimes, connectivity, git state, and configuration.</div></div>
     </div>
   </div>
@@ -934,8 +1020,8 @@
   <div class="container">
     <div class="section-head fade-in">
       <span class="eyebrow">Quick Start</span>
-      <h2>Start with one repository.</h2>
-      <p>For the default source install, use the .NET 10 SDK and a supported agent CLI on your PATH, signed in. .NET 8 builds are supported with <code>--framework net8.0</code>. Register an inference endpoint if you prefer an API captain. Prefer containers? See the <a href="https://github.com/jchristn/Armada/blob/main/docs/DOCKER.md" target="_blank" rel="noopener noreferrer">Docker guide</a>; a remote or containerized Admiral can use an experimental Harbor runner for your local agents.</p>
+      <h2>Start with one question.</h2>
+      <p>For the default source install, use the .NET 10 SDK and a supported agent CLI on your PATH, signed in. Register an inference endpoint if you prefer an API captain. The setup wizard in the dashboard or the TUI can finish without a repository, so you can ask your executive a first question before you add one. Prefer containers? See the <a href="https://github.com/jchristn/Armada/blob/main/docs/DOCKER.md" target="_blank" rel="noopener noreferrer">Docker guide</a>; a remote or containerized Admiral can use an experimental Harbor runner for your local agents.</p>
     </div>
     <div class="steps fade-in">
       <div class="step">
@@ -951,21 +1037,25 @@ cd armada
       </div>
       <div class="step">
         <div class="step-num">2</div>
-        <h3>Dispatch your first task</h3>
-        <p>Navigate to any git repo and go:</p>
+        <h3>Sign in and dispatch</h3>
+        <p>The first password is in <code>~/.armada/first-sign-in.txt</code>. Then go from any git repo:</p>
         <div class="code-block-wrap">
-          <code class="block" data-copy='cd ~/projects/my-api&#10;armada go "Add input validation to the signup form"'>cd ~/projects/my-api
+          <code class="block" data-copy='armada server start&#10;armada login&#10;cd ~/projects/my-api&#10;armada go "Add input validation to the signup form"'>armada server start
+armada login
+cd ~/projects/my-api
 armada go "Add input validation..."</code>
           <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
         </div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
-        <h3>Enable AI orchestration</h3>
-        <p>Let your AI assistant control the fleet:</p>
+        <h3>Talk to your executive</h3>
+        <p>Ask Armada answers here, in the dashboard, and in the TUI. Then connect your AI assistant:</p>
         <div class="code-block-wrap">
-          <code class="block" data-copy="armada mcp install&#10;claude --agent armada">armada mcp install
-claude --agent armada</code>
+          <code class="block" data-copy='armada executive say "Ask Armada" "What is running?" --follow&#10;armada mcp install'>armada executive say \
+  "Ask Armada" \
+  "What is running?" --follow
+armada mcp install</code>
           <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
         </div>
       </div>
@@ -985,17 +1075,19 @@ claude --agent armada</code>
       <a href="https://github.com/jchristn/Armada/blob/main/GETTING_STARTED.md" target="_blank" class="doc-card"><div class="doc-icon">&#128640;</div><h3>Getting Started</h3><p>Install, dispatch your first mission, and connect an orchestrator.</p></a>
       <a href="https://github.com/jchristn/Armada/blob/main/docs/REST_API.md" target="_blank" class="doc-card"><div class="doc-icon">&#128209;</div><h3>REST API Reference</h3><p>Full CRUD endpoints, authentication, pagination, and filtering.</p></a>
       <a href="https://github.com/jchristn/Armada/blob/main/docs/MCP_API.md" target="_blank" class="doc-card"><div class="doc-icon">&#9881;</div><h3>MCP API Reference</h3><p>All MCP tools with parameters, examples, and usage patterns.</p></a>
-      <a href="https://github.com/jchristn/Armada/blob/main/docs/WEBSOCKET_API.md" target="_blank" class="doc-card"><div class="doc-icon">&#9889;</div><h3>WebSocket API</h3><p>Real-time event streaming, subscriptions, and commands.</p></a>
-      <a href="https://github.com/jchristn/Armada/blob/main/docs/CLAUDE_CODE_AS_ORCHESTRATOR.md" target="_blank" class="doc-card"><div class="doc-icon">&#129302;</div><h3>Orchestrator Guides</h3><p>Setup for Claude Code, Codex, Gemini, Cursor, Mux, and OpenCode.</p></a>
+      <a href="https://github.com/jchristn/Armada/blob/main/docs/EMPLOYEES.md" target="_blank" rel="noopener noreferrer" class="doc-card"><div class="doc-icon">&#127970;</div><h3>Employees</h3><p>Duties, managers, revisions, built-in staff, and who does each stage.</p></a>
+      <a href="https://github.com/jchristn/Armada/blob/main/docs/AUTHORITY.md" target="_blank" rel="noopener noreferrer" class="doc-card"><div class="doc-icon">&#9989;</div><h3>Authority</h3><p>What an employee may do without asking, proposals, and the acts that stay with a person.</p></a>
+      <a href="https://github.com/jchristn/Armada/blob/main/docs/CLAUDE_CODE_AS_ORCHESTRATOR.md" target="_blank" class="doc-card"><div class="doc-icon">&#129302;</div><h3>Orchestrator Guides</h3><p>Setup for Claude Code, Codex, Gemini, Cursor, Mux, OpenCode, pi, and Antigravity.</p></a>
       <a href="https://github.com/jchristn/Armada/blob/main/docs/HARBOR.md" target="_blank" class="doc-card"><div class="doc-icon">&#9875;</div><h3>Harbors &amp; Deployment</h3><p>Local vs Split mode, installing and running a Harbor host-runner.</p></a>
-      <a href="https://github.com/jchristn/Armada/blob/main/docs/PIPELINES.md" target="_blank" class="doc-card"><div class="doc-icon">&#9781;</div><h3>Pipelines &amp; Personas</h3><p>Quality-gate stages, built-in pipelines, and editable persona prompts.</p></a>
-      <a href="https://github.com/jchristn/Armada/blob/main/docs/ASK_ARMADA_HOME_BASE.md" target="_blank" class="doc-card"><div class="doc-icon">&#128172;</div><h3>Ask Armada</h3><p>Conversations, proposals and approvals, quick actions, and work tracking.</p></a>
+      <a href="https://github.com/jchristn/Armada/blob/main/docs/PIPELINES.md" target="_blank" class="doc-card"><div class="doc-icon">&#9781;</div><h3>Pipelines</h3><p>Stages and duties, built-in pipelines, review gates, and handoffs.</p></a>
+      <a href="https://github.com/jchristn/Armada/blob/main/docs/EXECUTIVES.md" target="_blank" rel="noopener noreferrer" class="doc-card"><div class="doc-icon">&#128172;</div><h3>Executives</h3><p>Conversations, offices, proposals and approvals, quick actions, and work tracking.</p></a>
+      <a href="https://github.com/jchristn/Armada/blob/main/docs/CHAT.md" target="_blank" rel="noopener noreferrer" class="doc-card"><div class="doc-icon">&#128488;</div><h3>Slack &amp; Teams</h3><p>Connect your own app, talk to executives, follow teams, and Needs You cards.</p></a>
+      <a href="https://github.com/jchristn/Armada/blob/main/docs/GUARDS.md" target="_blank" rel="noopener noreferrer" class="doc-card"><div class="doc-icon">&#128737;</div><h3>Guards &amp; Freezes</h3><p>The limits that stop runaway work, and what to do when one trips.</p></a>
       <a href="https://github.com/jchristn/Armada/blob/main/docs/TUI.md" target="_blank" class="doc-card"><div class="doc-icon">&#9000;</div><h3>Terminal UI</h3><p>Profiles, every screen, the Approvals center, and the full key map.</p></a>
-      <a href="https://github.com/jchristn/Armada/blob/main/docs/DOCKER.md" target="_blank" class="doc-card"><div class="doc-icon">&#128230;</div><h3>Docker Deployment</h3><p>Images, compose stacks, split mode, the proxy, and troubleshooting.</p></a>
-      <a href="https://github.com/jchristn/Armada/blob/main/docs/CAPTAIN_ROUTING.md" target="_blank" rel="noopener noreferrer" class="doc-card"><div class="doc-icon">&#129517;</div><h3>Persona Captain Priorities</h3><p>Runtime, model, endpoint and tier matching, with configurable wait and fallback policies.</p></a>
+      <a href="https://github.com/jchristn/Armada/blob/main/docs/CAPTAIN_ROUTING.md" target="_blank" rel="noopener noreferrer" class="doc-card"><div class="doc-icon">&#129517;</div><h3>Captain Routing</h3><p>Runtime, login, model, endpoint and tier matching for each employee, with wait and fallback policies.</p></a>
       <a href="https://github.com/jchristn/Armada/blob/main/docs/MOBILE.md" target="_blank" rel="noopener noreferrer" class="doc-card"><div class="doc-icon">&#128241;</div><h3>Mobile App</h3><p>Connection profiles, activity, push approvals, and building the iOS/Android client.</p></a>
       <a href="https://github.com/jchristn/Armada/blob/main/docs/CAPTAINS.md" target="_blank" class="doc-card"><div class="doc-icon">&#129517;</div><h3>Captain Support Matrix</h3><p>What each runtime supports, how it launches, and running agents safely.</p></a>
-      <a href="https://github.com/jchristn/Armada/blob/main/Armada.postman_collection.json" target="_blank" class="doc-card"><div class="doc-icon">&#128188;</div><h3>Postman Collection</h3><p>Ready-to-import collection for the full REST API surface.</p></a>
+      <a href="https://github.com/jchristn/Armada/blob/main/docs/UPGRADING.md" target="_blank" rel="noopener noreferrer" class="doc-card"><div class="doc-icon">&#8635;</div><h3>Upgrading to 2.0</h3><p>From 1.7.0: the upgrade check, backups, and what to change in scripts.</p></a>
     </div>
   </div>
 </section>
@@ -1004,8 +1096,8 @@ claude --agent armada</code>
 <section class="cta">
   <div class="container">
     <img src="assets/logo.png" alt="Armada logo" class="cta-logo">
-    <h2>Ready to put more work in flight?</h2>
-    <p>Start with an independent task, inspect the result, then add the routing, gates, and parallelism that fit your work.</p>
+    <h2>Ready to run your own organization?</h2>
+    <p>Start with one question to your executive or one task of your own, inspect the result, then grant the authority, standing orders, and gates that fit your work.</p>
     <div class="hero-ctas">
       <a href="#start" class="btn btn-primary">Get Started</a>
       <a href="https://github.com/jchristn/Armada" target="_blank" class="btn btn-secondary">
@@ -1022,11 +1114,12 @@ claude --agent armada</code>
     <div class="footer-inner">
       <div class="footer-about">
         <div class="footer-brand"><img src="assets/logo.png" alt="Armada"><span>Armada</span></div>
-        <p>Multi-agent AI orchestration for developers who want to scale. Open source under the MIT license. Self-hosted on .NET, with embedded SQLite by default.</p>
+        <p>Run an organization of AI agents, or orchestrate them task by task. Open source under the MIT license. Self-hosted on .NET, with embedded SQLite by default or PostgreSQL.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>
         <ul>
+          <li><a href="#new">New in 2.0</a></li>
           <li><a href="#orchestrate">Orchestrate</a></li>
           <li><a href="#pipeline">Pipeline</a></li>
           <li><a href="#capabilities">Capabilities</a></li>
@@ -1053,6 +1146,8 @@ claude --agent armada</code>
           <li><a href="https://github.com/jchristn/Armada/blob/main/docs/CURSOR_AS_ORCHESTRATOR.md" target="_blank">Cursor</a></li>
           <li><a href="https://github.com/jchristn/Armada/blob/main/docs/MUX_AS_ORCHESTRATOR.md" target="_blank">Mux</a></li>
           <li><a href="https://github.com/jchristn/Armada/blob/main/docs/OPENCODE_AS_ORCHESTRATOR.md" target="_blank">OpenCode</a></li>
+          <li><a href="https://github.com/jchristn/Armada/blob/main/docs/PI_AS_ORCHESTRATOR.md" target="_blank">pi</a></li>
+          <li><a href="https://github.com/jchristn/Armada/blob/main/docs/ANTIGRAVITY_AS_ORCHESTRATOR.md" target="_blank">Antigravity</a></li>
         </ul>
       </div>
     </div>
